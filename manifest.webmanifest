@@ -1,0 +1,17 @@
+{
+  "name": "O Fio da Redenção 2027",
+  "short_name": "Fio da Redenção",
+  "description": "Plano de leitura bíblica em família: 365 devocionais, de Gênesis a Apocalipse.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#151f1b",
+  "theme_color": "#151f1b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
