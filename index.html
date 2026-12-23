@@ -67,7 +67,44 @@ button{font:inherit;color:inherit}
 .nav .pb:hover{background:#c9a75e33;border-color:#c9a75eb3;color:#fff}
 .nav .pb.on{background:var(--gold);border-color:var(--gold);color:#1a1408}
 @media(max-width:700px){.nav .in .prim{margin-left:auto;padding-left:0}.nav .in .prim::before{display:none}.nav .links a{font-size:17px}}
-@media(min-width:701px){.nav .in .prim{margin-left:-18px;padding-left:18px}}</style>
+@media(min-width:701px){.nav .in .prim{margin-left:-18px;padding-left:18px}}.acct{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin-left:-14px;padding:0;border-radius:50%;border:1px solid #c9a75e73;background:none;color:#e9e2cf;cursor:pointer;transition:background .15s,border-color .15s}
+.acct svg{width:20px;height:20px}
+.acct:hover{background:#c9a75e26;border-color:#c9a75eb3;color:#fff}
+.acct.logd{background:#c9a75e1a}
+.acct .ini{font:600 15px var(--sans);color:var(--gold)}
+@media(max-width:700px){.acct{width:36px;height:36px;margin-left:0}.acct svg{width:19px;height:19px}}
+.cdlg{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:12px;padding:34px 30px 26px;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px #0007;font:400 16px/1.55 var(--sans)}
+.cdlg::backdrop{background:#0b100ecc;backdrop-filter:blur(2px)}
+.cdlg h2{font:400 30px/1.15 var(--serif);margin:0 0 10px}
+.cdlg p{margin:0 0 18px;color:var(--mute)}
+.cdlg .cx{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:28px;line-height:1;cursor:pointer;border-radius:50%}
+.cdlg .cx:hover{background:var(--paper);color:var(--ink)}
+.cbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:0 18px;border-radius:8px;border:1px solid var(--cover);background:var(--cover);color:#f7f0dd;font:600 15px var(--sans);cursor:pointer}
+.cbtn:hover{background:#2a3d34}
+.cbtn.cg{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.cbtn.cg:hover{background:var(--paper)}
+.cbtn svg{width:20px;height:20px}
+.cbtn.alt{margin-top:10px}
+.cou{display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:var(--mute);font-size:13.5px}
+.cou::before,.cou::after{content:"";flex:1;border-top:1px solid var(--line)}
+.cin{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px var(--sans)}
+.cin:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.cdlg .cmsg{margin:12px 0 0;color:var(--ink);font-size:14.5px}
+.cdlg .cmsg:empty{display:none}
+.cdlg .cmsg.err{color:light-dark(#a1362a,#f0a090)}
+.cdlg .cnote{margin:16px 0 0;font-size:13.5px}
+.cdlg .cwho{color:var(--ink)}
+.cdlg .cok{display:flex;gap:10px;padding:12px 14px;border-radius:8px;background:var(--paper);color:var(--ink);font-size:14.5px}
+.cdlg .cok span{flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:#3f8f62}
+.cpriv{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.cdlg .cpriv summary{cursor:pointer;color:var(--goldink);font:600 14px var(--sans);padding:4px 0;list-style:revert}.cdlg .cpriv summary::after,.cdlg .cpriv summary::before{display:none}.cfoc{outline:none}
+.cpriv p{margin:8px 0 0;font-size:14px}
+.clink{margin-top:14px;padding:0;border:0;background:none;color:var(--mute);font:400 13.5px var(--sans);text-decoration:underline;cursor:pointer}
+.ctoast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:12px 12px 12px 18px;border-radius:10px;background:var(--cover);color:#efe9d8;box-shadow:0 12px 36px #0006;font:400 14.5px/1.4 var(--sans);transform:translate(-50%,16px);opacity:0;transition:transform .25s,opacity .25s}
+.ctoast.on{transform:translate(-50%,0);opacity:1}
+.ctoast button{flex:none;min-height:36px;padding:0 14px;border-radius:6px;border:1px solid #c9a75e80;background:#c9a75e1f;color:#fff;font:600 14px var(--sans);cursor:pointer}
+.ctoast .tx{border:0;background:none;padding:0 8px;font-size:22px;color:#cfc8b4}
+</style>
 </head>
 <body>
 
@@ -1211,8 +1248,9 @@ const KEY="fio-redencao-2027-lidos",NKEY="fio-redencao-2027-notas";
 let read=new Set(),notes={};
 try{read=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
 try{notes=JSON.parse(localStorage.getItem(NKEY)||"{}")||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...read]))}catch(e){}};
-const saveNotes=()=>{try{localStorage.setItem(NKEY,JSON.stringify(notes));return true}catch(e){return false}};
+const sinal=()=>window.dispatchEvent(new Event("fio:local"));
+const save=q=>{try{localStorage.setItem(KEY,JSON.stringify([...read]))}catch(e){}if(q!==true)sinal()};
+const saveNotes=q=>{let ok=true;try{localStorage.setItem(NKEY,JSON.stringify(notes))}catch(e){ok=false}if(q!==true)sinal();return ok};
 const now=new Date();
 const todayIdx=now.getFullYear()===2027?DAYS.findIndex(x=>x.m===now.getMonth()&&x.d===now.getDate()):-1;
 let cur=todayIdx>=0?DAYS[todayIdx].m:0;
@@ -1342,8 +1380,8 @@ function hideReader(){if(RD.hidden)return;RD.hidden=true;document.documentElemen
 function setNav(crumb,p,n){$("rdcrumb").textContent=crumb;nav={p,n};$("rdp").disabled=!p;$("rdn").disabled=!n}
 const ban=(v,k,t,s,extra)=>'<header class="rban" style="--c:'+VC[v]+'"><img src="'+IMG[v]+'" alt="" aria-hidden="true"><div class="rcol"><div class="k">'+k+'</div><h1>'+t+'</h1>'+(s?'<div class="s">'+s+'</div>':'')+(extra||"")+'</div></header>';
 const sec=(h,t,cls)=>t?'<section class="rsec'+(cls?" "+cls:"")+'"><h2>'+esc(h)+'</h2><p>'+esc(t)+'</p></section>':"";
-const memo=(key,label)=>'<div class="rmemo"><label for="memo">'+label+'</label><textarea id="memo" data-k="'+key+'" placeholder="Escreva aqui…">'+esc(notes[key]||"")+'</textarea><small id="memoS">Fica salvo apenas neste navegador.</small></div>';
-function bindMemo(){const t=$("memo");if(!t)return;t.addEventListener("input",()=>{const k=t.dataset.k;if(t.value.trim())notes[k]=t.value;else delete notes[k];$("memoS").textContent=saveNotes()?"Salvo neste navegador.":"Não foi possível salvar neste navegador."})}
+const memo=(key,label)=>'<div class="rmemo"><label for="memo">'+label+'</label><textarea id="memo" data-k="'+key+'" placeholder="Escreva aqui…">'+esc(notes[key]||"")+'</textarea><small id="memoS">'+(window.FIO&&FIO.logado?"Fica guardado na sua conta.":"Fica salvo apenas neste navegador.")+'</small></div>';
+function bindMemo(){const t=$("memo");if(!t)return;t.addEventListener("input",()=>{const k=t.dataset.k;if(t.value.trim())notes[k]=t.value;else delete notes[k];$("memoS").textContent=saveNotes()?(FIO.logado?"Salvo na sua conta.":"Salvo neste navegador."):"Não foi possível salvar neste navegador."})}
 
 async function rDay(n){
   const x=DAYS[n-1],v=x.v;const D=(await getDias(v+1))[n];await getObra();
@@ -1502,6 +1540,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[data-m]");if(a
 document.addEventListener("click",e=>{const b=e.target.closest(".tmark");if(b)toggle(+b.dataset.i)});
 q.addEventListener("input",()=>drawCal());hide.addEventListener("change",()=>drawCal());
 drawAll();
+window.FIO={logado:false,get:()=>({r:[...read],n:Object.assign({},notes)}),set(o,q){read=new Set(o.r||[]);notes=Object.assign({},o.n||{});save(q);saveNotes(q);drawAll();const t=$("memo");if(t&&document.activeElement!==t)t.value=notes[t.dataset.k]||""}};
 getObra().then(()=>{drawCal();drawLib();drawObra()}).catch(()=>{$("lib").innerHTML='<p class="lempty">Não foi possível carregar a biblioteca. Verifique a conexão e recarregue a página.</p>'});
 route();
 const secs=["inicio","jornada","metodo","obra","contribua","relatorio","fontes","creditos"].map(id=>document.getElementById(id));
@@ -1509,6 +1548,233 @@ const MAPN={metodo:"jornada",contribua:"obra",fontes:"obra",relatorio:"obra",cre
 const navObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&curView==="home"){const id=MAPN[en.target.id]||en.target.id;document.querySelectorAll("#links a").forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on){const L=$("links");L.scrollTo({left:a.offsetLeft-L.offsetLeft-24,behavior:"smooth"})}})}})},{rootMargin:"-45% 0px -50% 0px"});
 secs.forEach(s=>s&&navObs.observe(s));
 }
+</script>
+<script type="module">
+// Conta e sincronização (Firebase). Só roda no site oficial.
+const CFG = {
+  apiKey: "AIzaSyC87C8XLoXKwOuo5BmS3yq3Z2JR_FIs7EA",
+  authDomain: "o-fio-da-redencao.firebaseapp.com",
+  projectId: "o-fio-da-redencao",
+  storageBucket: "o-fio-da-redencao.firebasestorage.app",
+  messagingSenderId: "896967431186",
+  appId: "1:896967431186:web:2bd3c16031178b20ed74cb"
+};
+const FB = "./fb/";
+const OK_HOST = /(^|\.)ofiodaredencao\.com\.br$|^gabchaves\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const BKEY = "fio-redencao-2027-base", EKEY = "fio-redencao-2027-email", DKEY = "fio-redencao-2027-dica";
+const $ = id => document.getElementById(id);
+const F = window.FIO;
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v) } catch (e) { return d } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k) } catch (e) {} }
+};
+
+// ---------- fusão de três vias ----------
+const norm = o => ({ r: [...new Set((o && o.r) || [])].filter(i => Number.isInteger(i) && i >= 0 && i < 365).sort((a, b) => a - b), n: Object.assign({}, (o && o.n) || {}) });
+const same = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
+function merge(local, base, cloud) {
+  local = norm(local); cloud = norm(cloud);
+  if (!base) { // primeira vez neste aparelho com esta conta: soma tudo
+    const n = Object.assign({}, cloud.n);
+    for (const k in local.n) n[k] = (n[k] && n[k] !== local.n[k]) ? n[k] + "\n\n" + local.n[k] : local.n[k];
+    return norm({ r: [...cloud.r, ...local.r], n });
+  }
+  base = norm(base);
+  const r = new Set(cloud.r), L = new Set(local.r), B = new Set(base.r);
+  L.forEach(i => { if (!B.has(i)) r.add(i) });
+  B.forEach(i => { if (!L.has(i)) r.delete(i) });
+  const n = Object.assign({}, cloud.n);
+  new Set([...Object.keys(local.n), ...Object.keys(base.n)]).forEach(k => {
+    if (local.n[k] !== base.n[k]) { if (local.n[k] == null) delete n[k]; else n[k] = local.n[k] }
+  });
+  return norm({ r: [...r], n });
+}
+
+// ---------- interface ----------
+const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"/></svg>';
+const G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+
+let db, auth, A, fs, user = null, ref = null, unsub = null, lastCloud = null, timer = null, busy = false;
+
+function ui() {
+  const nav = document.querySelector(".nav .in");
+  const b = document.createElement("button");
+  b.className = "acct"; b.id = "acct"; b.type = "button"; b.setAttribute("aria-label", "Sua conta"); b.innerHTML = ICON;
+  const mt = $("mtog"); nav.insertBefore(b, mt);
+  b.onclick = () => abrir();
+  const d = document.createElement("dialog"); d.id = "contaDlg"; d.className = "cdlg";
+  d.setAttribute("aria-labelledby", "cdT");
+  document.body.appendChild(d);
+  d.addEventListener("click", e => { if (e.target === d) d.close() });
+  const t = document.createElement("div"); t.id = "ctoast"; t.className = "ctoast"; t.setAttribute("role", "status"); t.hidden = true;
+  document.body.appendChild(t);
+}
+const PRIV = '<details class="cpriv"><summary>Privacidade</summary><p>Guardamos apenas o seu e-mail (e o nome, se você entrar com o Google), os dias que você marcou como lidos e as anotações que escrever. Servem só para manter sua leitura em todos os seus aparelhos. Nada é vendido, compartilhado ou usado para propaganda. Os dados ficam no Google Firebase, e você pode apagá-los a qualquer momento por esta janela.</p></details>';
+function tela(h) { const d = $("contaDlg"); d.innerHTML = '<span tabindex="-1" autofocus class="cfoc"></span><button class="cx" type="button" aria-label="Fechar" onclick="this.closest(\'dialog\').close()">×</button>' + h; return d }
+function abrir(modo) {
+  if (user) {
+    const nome = user.displayName || user.email || "Leitor";
+    tela('<h2 id="cdT">Sua conta</h2><p class="cwho"><b>' + esc(nome) + '</b>' + (user.displayName && user.email ? '<br>' + esc(user.email) : '') + '</p>' +
+      '<p class="cok"><span></span>Sua leitura está guardada na sua conta. Entre com o mesmo e-mail em outro aparelho e ela aparece lá.</p>' +
+      '<button class="cbtn" type="button" id="cSair">Sair desta conta</button>' + PRIV +
+      '<button class="clink" type="button" id="cApagar">Apagar meus dados</button>');
+    $("cSair").onclick = sair;
+    $("cApagar").onclick = apagar;
+  } else if (modo === "confirmar") {
+    tela('<h2 id="cdT">Confirme seu e-mail</h2><p>Para terminar a entrada, digite o mesmo e-mail que recebeu o link.</p>' +
+      '<form id="cF2"><input class="cin" type="email" id="cE2" required autocomplete="email" placeholder="seu@email.com"><button class="cbtn" type="submit">Entrar</button></form><p class="cmsg" id="cM"></p>');
+    $("cF2").onsubmit = e => { e.preventDefault(); concluirLink($("cE2").value.trim()) };
+  } else {
+    tela('<h2 id="cdT">Guarde sua leitura</h2><p>Entre para manter os dias lidos e suas anotações em qualquer aparelho. Você entra uma vez e continua conectado.</p>' +
+      '<button class="cbtn cg" type="button" id="cG">' + G + 'Continuar com Google</button>' +
+      '<div class="cou"><span>ou receba um link no e-mail</span></div>' +
+      '<form id="cF"><input class="cin" type="email" id="cE" required autocomplete="email" placeholder="seu@email.com"><button class="cbtn alt" type="submit">Enviar link de acesso</button></form>' +
+      '<p class="cmsg" id="cM" aria-live="polite"></p><p class="cnote">Sem senha. O que você já marcou neste aparelho vai junto para a conta.</p>' + PRIV);
+    $("cG").onclick = google;
+    $("cF").onsubmit = e => { e.preventDefault(); enviarLink($("cE").value.trim()) };
+  }
+  const d = $("contaDlg"); if (!d.open) d.showModal();
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const msg = (t, err) => { const m = $("cM"); if (m) { m.textContent = t; m.classList.toggle("err", !!err) } };
+let tt;
+function toast(h, ms) {
+  const t = $("ctoast"); t.innerHTML = h; t.hidden = false; requestAnimationFrame(() => t.classList.add("on"));
+  clearTimeout(tt); if (ms) tt = setTimeout(fecharToast, ms);
+}
+function fecharToast() { const t = $("ctoast"); t.classList.remove("on"); setTimeout(() => { t.hidden = true }, 250) }
+function marcar() {
+  const b = $("acct"); if (!b) return;
+  if (user) { const l = (user.displayName || user.email || "?").trim()[0].toUpperCase(); b.innerHTML = '<span class="ini">' + esc(l) + '</span>'; b.classList.add("logd"); b.setAttribute("aria-label", "Sua conta: " + (user.email || "")) }
+  else { b.innerHTML = ICON; b.classList.remove("logd"); b.setAttribute("aria-label", "Entrar para guardar sua leitura") }
+  document.documentElement.classList.toggle("logado", !!user);
+  F.logado = !!user;
+}
+const ERR = {
+  "auth/popup-closed-by-user": "", "auth/cancelled-popup-request": "",
+  "auth/network-request-failed": "Sem conexão. Verifique a internet e tente de novo.",
+  "auth/invalid-email": "Esse e-mail não parece válido.",
+  "auth/invalid-action-code": "Esse link já foi usado ou expirou. Peça um novo.",
+  "auth/expired-action-code": "Esse link expirou. Peça um novo.",
+  "auth/unauthorized-domain": "Este endereço ainda não está autorizado no Firebase.",
+  "auth/operation-not-allowed": "Esse tipo de entrada ainda não foi ativado no Firebase.",
+  "auth/too-many-requests": "Muitas tentativas. Espere alguns minutos e tente de novo."
+};
+const errTxt = e => (e && e.code in ERR) ? ERR[e.code] : "Não foi possível entrar agora. Tente de novo.";
+
+// ---------- entrar e sair ----------
+async function google() {
+  const p = new A.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
+  try { await A.signInWithPopup(auth, p); $("contaDlg").close() }
+  catch (e) {
+    if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") return A.signInWithRedirect(auth, p);
+    msg(errTxt(e), true);
+  }
+}
+async function enviarLink(email) {
+  if (busy) return; busy = true; msg("Enviando…");
+  try {
+    await A.sendSignInLinkToEmail(auth, email, { url: location.origin + "/?entrar=1", handleCodeInApp: true });
+    ls.set(EKEY, email);
+    msg("Pronto! Abra o e-mail que enviamos para " + email + " e toque no link. Confira também a caixa de spam.");
+  } catch (e) { msg(errTxt(e), true) }
+  busy = false;
+}
+async function concluirLink(email) {
+  try {
+    await A.signInWithEmailLink(auth, email, location.href);
+    ls.del(EKEY);
+    history.replaceState(null, "", location.pathname + location.hash);
+    const d = $("contaDlg"); if (d.open) d.close();
+    toast('<span>Pronto, você entrou. Sua leitura agora fica guardada na sua conta.</span>', 5000);
+  } catch (e) { abrir("confirmar"); msg(errTxt(e), true) }
+}
+async function sair() {
+  pararSync();
+  await A.signOut(auth);
+  ls.del(BKEY); F.set({ r: [], n: {} }, true);
+  $("contaDlg").close();
+  toast('<span>Você saiu. A leitura continua guardada na sua conta.</span>', 4000);
+}
+async function apagar() {
+  if (!confirm("Apagar seus dias lidos, suas anotações e sua conta? Isso não pode ser desfeito.")) return;
+  try {
+    pararSync();
+    await fs.deleteDoc(ref);
+    try { await A.deleteUser(user) } catch (e) { await A.signOut(auth) }
+    ls.del(BKEY); F.set({ r: [], n: {} }, true);
+    $("contaDlg").close();
+    toast('<span>Seus dados foram apagados.</span>', 4000);
+  } catch (e) { alert("Não foi possível apagar agora. Tente de novo em instantes.") }
+}
+
+// ---------- sincronização ----------
+function pararSync() { if (unsub) unsub(); unsub = null; ref = null; lastCloud = null; clearTimeout(timer) }
+function aplicar(res) { if (!same(res, F.get())) F.set(res, true) }
+async function enviar(res) {
+  if (!ref) return;
+  const alvo = ref;
+  try {
+    await fs.setDoc(alvo, { lidos: res.r, notas: res.n, atualizado: fs.serverTimestamp() });
+    if (alvo === ref) { lastCloud = res; ls.set(BKEY, { uid: user.uid, r: res.r, n: res.n }) }
+  } catch (e) { console.warn("sync", e) }
+}
+function reconciliar() {
+  if (!lastCloud || !user) return;
+  const b = ls.get(BKEY, null);
+  const base = b && b.uid === user.uid ? b : null;
+  const res = merge(F.get(), base, lastCloud);
+  aplicar(res);
+  if (!same(res, lastCloud)) enviar(res);
+  else ls.set(BKEY, { uid: user.uid, r: res.r, n: res.n });
+}
+async function iniciarSync() {
+  if (!fs) {
+    fs = await import(FB + "firebase-firestore.js");
+    db = fs.getFirestore(window.__fbApp);
+  }
+  ref = fs.doc(db, "leitores", user.uid);
+  unsub = fs.onSnapshot(ref, snap => {
+    if (snap.metadata.hasPendingWrites) return;
+    const d = snap.exists() ? snap.data() : {};
+    lastCloud = norm({ r: d.lidos || [], n: d.notas || {} });
+    reconciliar();
+  }, e => console.warn("sync", e));
+}
+window.addEventListener("fio:local", () => {
+  if (user) { clearTimeout(timer); timer = setTimeout(reconciliar, 1200); return }
+  // sem conta: sugestão discreta, no máximo a cada 14 dias
+  const last = ls.get(DKEY, 0);
+  if (Date.now() - last < 14 * 864e5 || F.get().r.length < 1) return;
+  ls.set(DKEY, Date.now());
+  toast('<span>Sua leitura está guardada só neste aparelho.</span><button type="button" id="tEntrar">Entrar</button><button type="button" class="tx" aria-label="Fechar" id="tX">×</button>');
+  $("tEntrar").onclick = () => { fecharToast(); abrir() };
+  $("tX").onclick = fecharToast;
+});
+
+// ---------- partida ----------
+if (OK_HOST && F) {
+  ui();
+  try {
+    const appM = await import(FB + "firebase-app.js");
+    A = await import(FB + "firebase-auth.js");
+    window.__fbApp = appM.initializeApp(CFG);
+    auth = A.initializeAuth(window.__fbApp, { persistence: [A.indexedDBLocalPersistence, A.browserLocalPersistence], popupRedirectResolver: A.browserPopupRedirectResolver });
+    auth.languageCode = "pt";
+    A.onAuthStateChanged(auth, u => {
+      const antes = user && user.uid; user = u; marcar();
+      if (u && u.uid !== antes) { pararSync(); iniciarSync() }
+      if (!u) pararSync();
+    });
+    if (A.isSignInWithEmailLink(auth, location.href)) {
+      const em = ls.get(EKEY, null);
+      if (em) concluirLink(em); else abrir("confirmar");
+    }
+    A.getRedirectResult(auth).catch(() => {});
+  } catch (e) { console.warn("conta", e); $("acct").remove() }
+}
+
 </script>
 </body>
 </html>
