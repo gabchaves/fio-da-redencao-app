@@ -45,7 +45,7 @@ button{font:inherit;color:inherit}
 
 <style>
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--cover2) 95%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#efe9d8;border-bottom:1px solid #c9a75e38}
-.nav .in{display:flex;align-items:center;gap:24px;max-width:1160px;margin-inline:auto;padding:0 var(--g)}
+.nav .in{display:flex;align-items:center;gap:24px;max-width:calc(1160px + 2*var(--g));margin-inline:auto;padding:0 var(--g)}
 .brand{display:flex;align-items:center;gap:10px;font:400 19px var(--serif);color:#f3ecd9;text-decoration:none;white-space:nowrap;padding:14px 0}
 .brand svg{width:22px;height:22px;flex:none}
 .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
@@ -1436,7 +1436,7 @@ $("mtog").onclick=()=>{const o=NAV.classList.toggle("open");$("mtog").setAttribu
 $("links").addEventListener("click",e=>{if(e.target.closest("a")){NAV.classList.remove("open");$("mtog").setAttribute("aria-expanded","false")}});
 
 /* ---------- compartilhar ---------- */
-const SHARE_URL=/(github\.io|ofiodaredencao\.com\.br)$/.test(location.hostname)?location.origin+location.pathname:"https://gabchaves.github.io/fio-da-redencao-app/";
+const SHARE_URL=/(github\.io|ofiodaredencao\.com\.br)$/.test(location.hostname)?location.origin+location.pathname:"https://ofiodaredencao.com.br/";
 const SHARE_TXT="O Fio da Redenção 2027: um devocional diário para ler a Bíblia inteira em família, de Gênesis a Apocalipse, em 365 dias. Gratuito.";
 $("shWa").href="https://wa.me/?text="+encodeURIComponent(SHARE_TXT+" "+SHARE_URL);
 $("shCopy").onclick=async()=>{try{await navigator.clipboard.writeText(SHARE_URL);$("shMsg").textContent="Link copiado: "+SHARE_URL}catch(e){$("shMsg").textContent="Copie este link: "+SHARE_URL}};
@@ -1460,7 +1460,6 @@ $("bkClose").onclick=()=>{$("bk").hidden=true};
 $("bk").addEventListener("click",e=>{if(e.target.id==="bk")$("bk").hidden=true});
 $("bkCopy").onclick=async()=>{const t=$("bkOut");try{await navigator.clipboard.writeText(t.value);$("bkMsg").textContent="Código copiado."}catch(e){t.focus();t.select();$("bkMsg").textContent="Selecione o código e copie manualmente."}};
 $("bkApply").onclick=()=>{try{const o=dec($("bkIn").value.replace(/^FIO27:/,""));if(!Array.isArray(o.r))throw 0;read=new Set(o.r.filter(i=>Number.isInteger(i)&&i>=0&&i<365));notes=typeof o.n==="object"&&o.n?o.n:{};save();saveNotes();drawAll();$("bkMsg").textContent="Progresso restaurado: "+read.size+" dias lidos."}catch(e){$("bkMsg").textContent="Código inválido. Confira se colou o código inteiro."}};
-try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()})}catch(e){}
 let instEv=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;$("instApp").hidden=false});
 $("instApp").onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$("instApp").hidden=true};
