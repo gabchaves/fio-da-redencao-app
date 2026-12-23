@@ -684,9 +684,18 @@ details p{padding:0 0 24px;font-size:17px;line-height:1.7;color:#d6cfbd}
 <div class="wrap">
 <div class="lab">Material de apoio</div><h1>Biblioteca</h1><p class="sub">Fichas bíblicas apresentam cada livro antes da primeira leitura. Catequeses retomam, a cada semana, o que a família aprendeu.</p>
 <div class="vstats"><div><b>67</b><span>fichas bíblicas</span></div><div><b>66</b><span>livros apresentados</span></div><div><b>52</b><span>catequeses familiares</span></div></div>
-<div class="vacts"><a class="btn goHoje" href="#dia-1">Ler o texto de hoje</a><a class="btn ghost" href="#devocionario">Abrir o Devocionário</a></div>
 </div></header>
 <style>
+#biblioteca .vband{padding-bottom:clamp(32px,4vw,48px)}
+#libsec{padding-top:clamp(28px,3.5vw,44px);padding-bottom:0}
+.lcta{padding-top:clamp(48px,6vw,80px)}
+.lbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding:clamp(26px,3.5vw,44px);border:1px solid #c9a75e4d;border-radius:10px;background:radial-gradient(110% 140% at 10% 0%,#26382f 0%,var(--cover) 55%,var(--cover2) 100%);color:#efe9d8}
+.lbox .lab{color:var(--gold);margin-bottom:8px}
+.lbox h2{font-size:clamp(28px,3.2vw,38px);color:#f7f0dd}
+.lbox p{font-size:17px;line-height:1.6;color:#d4cdbb;margin-top:10px;max-width:30em}
+.lbox>div:first-child{flex:1 1 320px}
+.lbtn{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){.lbtn{flex:1 1 100%}.lbtn .btn{flex:1 1 100%}}
 .lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 32px;margin-bottom:32px}
 .lhead p{color:var(--mute);max-width:34em;margin-top:16px}
 .ltabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
@@ -725,6 +734,12 @@ details p{padding:0 0 24px;font-size:17px;line-height:1.7;color:#d6cfbd}
 <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="bq" type="search" placeholder="Buscar livro ou pergunta" aria-label="Buscar na biblioteca" autocomplete="off"></label>
 </div>
 <div id="lib"><p class="lempty">Carregando a biblioteca…</p></div>
+</div>
+</section>
+<section class="band lcta" aria-labelledby="lctaT">
+<div class="wrap lbox">
+<div><div class="lab">Leitura do dia</div><h2 id="lctaT">Volte ao Devocionário</h2><p>Leia o conteúdo do dia em família ou escolha outra leitura.</p></div>
+<div class="lbtn"><a class="btn goHoje" href="#dia-1">Ler o texto de hoje</a><a class="btn ghost" href="#devocionario">Abrir o Devocionário</a></div>
 </div>
 </section>
 
