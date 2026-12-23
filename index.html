@@ -59,7 +59,15 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:600px){:root{--g:28px}body{font-size:17px}.lab{margin-bottom:10px}.hero.band{padding-inline:36px}}
 @media(max-width:380px){:root{--g:24px}.hero.band{padding-inline:30px}}
-.nav .in .links{margin-left:auto}.nav .in .prim{margin-left:10px}@media(max-width:700px){.nav .in .prim{margin-left:auto}.nav .in .mtog{margin-left:0}}</style>
+.nav .in .links{margin-left:auto}.nav .in .prim{margin-left:10px}@media(max-width:700px){.nav .in .prim{margin-left:auto}.nav .in .mtog{margin-left:0}}.nav .links a{font-family:var(--serif);font-weight:400;font-size:16.5px;letter-spacing:.005em;color:#cfc8b4}
+.nav .links a:hover,.nav .links a.on{color:#fff}
+.nav .in .prim{position:relative;margin-left:14px;padding-left:24px}
+.nav .in .prim::before{content:"";position:absolute;left:0;top:50%;height:22px;margin-top:-11px;border-left:1px solid #c9a75e4d}
+.nav .pb{font-weight:500;background:#c9a75e1a;border-color:#c9a75e73;color:#f3ecd9;transition:background .15s,border-color .15s}
+.nav .pb:hover{background:#c9a75e33;border-color:#c9a75eb3;color:#fff}
+.nav .pb.on{background:var(--gold);border-color:var(--gold);color:#1a1408}
+@media(max-width:700px){.nav .in .prim{margin-left:auto;padding-left:0}.nav .in .prim::before{display:none}.nav .links a{font-size:17px}}
+</style>
 </head>
 <body>
 
