@@ -1,6 +1,6 @@
 // O Fio da Redenção — guarda o app para uso offline.
 // Ao publicar uma nova versão do index.html, mude o número abaixo.
-const VERSAO = 'fio-2027-v12';
+const VERSAO = 'fio-2027-v13';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './img/story.jpg'];
 
 self.addEventListener('install', e => {

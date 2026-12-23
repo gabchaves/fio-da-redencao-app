@@ -59,20 +59,19 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:600px){:root{--g:28px}body{font-size:17px}.lab{margin-bottom:10px}.hero.band{padding-inline:36px}}
 @media(max-width:380px){:root{--g:24px}.hero.band{padding-inline:30px}}
-.nav .in .links{margin-left:auto}.nav .in .prim{margin-left:10px}@media(max-width:700px){.nav .in .prim{margin-left:auto}.nav .in .mtog{margin-left:0}}.nav .links a{font-family:var(--serif);font-weight:400;font-size:16.5px;letter-spacing:.005em;color:#cfc8b4}
-.nav .links a:hover,.nav .links a.on{color:#fff}
-.nav .in .prim{position:relative;margin-left:14px;padding-left:24px}
-.nav .in .prim::before{content:"";position:absolute;left:0;top:50%;height:22px;margin-top:-11px;border-left:1px solid #c9a75e4d}
-.nav .pb{font-weight:500;background:#c9a75e1a;border-color:#c9a75e73;color:#f3ecd9;transition:background .15s,border-color .15s}
-.nav .pb:hover{background:#c9a75e33;border-color:#c9a75eb3;color:#fff}
-.nav .pb.on{background:var(--gold);border-color:var(--gold);color:#1a1408}
-@media(max-width:700px){.nav .in .prim{margin-left:auto;padding-left:0}.nav .in .prim::before{display:none}.nav .links a{font-size:17px}}
-@media(min-width:701px){.nav .in .prim{margin-left:-18px;padding-left:18px}}.acct{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin-left:-14px;padding:0;border-radius:50%;border:1px solid #c9a75e73;background:none;color:#e9e2cf;cursor:pointer;transition:background .15s,border-color .15s}
+.nav .links a,.nav .pb{font-family:var(--serif);font-weight:400;font-size:16.5px;letter-spacing:.005em;color:#cfc8b4}
+.nav .links a:hover,.nav .links a.on,.nav .pb:hover,.nav .pb.on{color:#fff}
+.nav .prim{position:relative;margin-left:0;padding-left:14px}
+.nav .prim::before{content:"";position:absolute;left:0;top:50%;height:22px;margin-top:-11px;border-left:1px solid #c9a75e4d}
+@media(max-width:700px){.nav .prim{padding-left:0}.nav .prim::before{display:none}.nav .links a{font-size:17px}}
+.acct{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 14px 0 11px;border-radius:19px;font:600 14px/1 var(--sans);white-space:nowrap;border:1px solid #c9a75e73;background:none;color:#e9e2cf;cursor:pointer;transition:background .15s,border-color .15s}
 .acct svg{width:20px;height:20px}
 .acct:hover{background:#c9a75e26;border-color:#c9a75eb3;color:#fff}
 .acct.logd{background:#c9a75e1a}
 .acct .ini{font:600 15px var(--sans);color:var(--gold)}
-@media(max-width:700px){.acct{width:36px;height:36px;margin-left:0}.acct svg{width:19px;height:19px}}
+@media(max-width:700px){.acct{height:36px;gap:5px;padding:0 10px 0 8px;font-size:13px}.acct svg{width:17px;height:17px}}
+@media(max-width:430px){.nav .prim{gap:0}.nav .pb{padding-inline:8px;font-size:16px}.acct{padding:0 9px 0 7px;gap:4px}}
+@media(max-width:369px){.nav .pb{padding-inline:6px}.acct .atx{display:none}.acct{width:36px;padding:0}}
 .cdlg{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:12px;padding:34px 30px 26px;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px #0007;font:400 16px/1.55 var(--sans)}
 .cdlg::backdrop{background:#0b100ecc;backdrop-filter:blur(2px)}
 .cdlg h2{font:400 30px/1.15 var(--serif);margin:0 0 10px}
@@ -110,23 +109,26 @@ button{font:inherit;color:inherit}
 
 <style>
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--cover2) 95%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#efe9d8;border-bottom:1px solid #c9a75e38}
-.nav .in{display:flex;align-items:center;gap:24px;max-width:calc(1160px + 2*var(--g));margin-inline:auto;padding:0 var(--g)}
+.nav .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;max-width:calc(1160px + 2*var(--g));margin-inline:auto;padding:0 var(--g)}
 .brand{display:flex;align-items:center;gap:10px;font:400 19px var(--serif);color:#f3ecd9;text-decoration:none;white-space:nowrap;padding:14px 0}
 .brand svg{width:22px;height:22px;flex:none}
-.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .links::-webkit-scrollbar{display:none}
 .links a{flex:none;font:500 15px var(--sans);color:#d5cebb;text-decoration:none;padding:18px 12px 16px;border-bottom:2px solid transparent}
 .links a:last-child{margin-right:28px}
 .links a:hover,.links a.on{color:#fff;border-color:var(--gold)}
-@media(min-width:900px){.links{-webkit-mask-image:none;mask-image:none}.links a:last-child{margin-right:0}}
-.prim{display:flex;gap:8px;margin-left:8px;flex:none}
-.pb{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:6px;border:1px solid #c9a75e80;color:#f3ecd9;text-decoration:none;font:600 14px var(--sans);white-space:nowrap}
-.pb:hover,.pb.on{background:var(--gold);border-color:var(--gold);color:#1a1408}
-.brand{flex:none;line-height:1}
+@media(min-width:701px){.links{-webkit-mask-image:none;mask-image:none}.links a:last-child{margin-right:0}}
+.prim{display:flex;gap:2px;flex:none}
+.pb{flex:none;font:500 15px var(--sans);color:#d5cebb;text-decoration:none;white-space:nowrap;padding:18px 12px 16px;border-bottom:2px solid transparent}
+.pb:hover,.pb.on{color:#fff;border-color:var(--gold)}
+.brand{justify-self:start;line-height:1}
+.nmid{display:flex;align-items:center;gap:14px}
+.nend{display:flex;align-items:center;gap:8px;justify-self:end}
+@media(min-width:701px) and (max-width:860px){.nav .in{gap:12px;padding-inline:20px}.nmid{gap:6px}.nav .links a{padding-inline:8px}.nav .links a:last-child{margin-right:0}.nav .prim{padding-left:6px}.nav .pb{padding-inline:8px}}
 .brand svg{display:block}
 .brand span{display:block;line-height:1;transform:translateY(1.3px)}
 @media(min-width:901px){.wrap.hgrid{align-items:stretch}.hgrid>.hl{display:flex;flex-direction:column}.hl .sp{flex:1 1 auto;min-height:40px}.hl .today{margin-top:0}.beadbox{display:flex;flex-direction:column}.beadbox .legend{margin-top:auto}.beadbox .mgrid{margin-bottom:24px}}
-.mtog{display:none;margin-left:auto;width:44px;height:44px;border:1px solid #c9a75e55;border-radius:6px;background:none;color:#efe9d8;align-items:center;justify-content:center;cursor:pointer}
+.mtog{display:none;width:44px;height:44px;border:1px solid #c9a75e55;border-radius:6px;background:none;color:#efe9d8;align-items:center;justify-content:center;cursor:pointer}
 .mtog svg{width:22px;height:22px}
 .dd summary,.aut summary{color:var(--ink)}
 .aut summary{color:#d9d2bf}
@@ -135,11 +137,11 @@ button{font:inherit;color:inherit}
 .h2s{font:italic 400 21px/1.4 var(--serif);color:var(--mute);margin-top:10px}
 .tcount{font:400 14px/1.5 var(--sans);color:#e2c98a;margin-top:10px}
 @media(max-width:1000px){.brand span{display:none}}
-@media(max-width:700px){.prim{margin-left:0;gap:6px}.pb{padding:0 10px;font-size:13px;min-height:36px}.brand{padding:14px 0}.mtog{display:inline-flex}.nav .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:4px var(--g) 12px;background:var(--cover2);border-bottom:1px solid #c9a75e38;-webkit-mask-image:none;mask-image:none;overflow:visible}.nav.open .links{display:flex}.nav .links a{padding:14px 0;border-bottom:1px solid #ffffff14;font-size:16px}.nav .links a:last-child{margin-right:0;border-bottom:0}.nav .in{gap:8px}.links{margin-left:0}.links a{padding:16px 10px 14px;font-size:14px}}
+@media(max-width:700px){.pb{padding:16px 10px 14px}.brand{padding:14px 0}.mtog{display:inline-flex}.nav .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:4px var(--g) 12px;background:var(--cover2);border-bottom:1px solid #c9a75e38;-webkit-mask-image:none;mask-image:none;overflow:visible}.nav.open .links{display:flex}.nav .links a{padding:14px 0;border-bottom:1px solid #ffffff14;font-size:16px}.nav .links a:last-child{margin-right:0;border-bottom:0}.nav .in{grid-template-columns:auto 1fr auto;gap:6px;padding-inline:16px}.nmid{justify-self:center}.nend{gap:6px}.nend .mtog{width:38px;height:38px}.links a{padding:16px 10px 14px;font-size:14px}}
 </style>
 <nav class="nav" aria-label="Seções"><div class="in">
 <a class="brand" href="#inicio" aria-label="Início"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="#c9a75e"/><path d="M11 4v14M7 8.5h8" stroke="#c9a75e" stroke-width="1.3" stroke-linecap="round"/></svg><span>O Fio da Redenção</span></a>
-<div class="links" id="links"><a href="#inicio">Hoje</a><a href="#jornada">A Jornada</a><a href="#obra">Sobre a Obra</a></div><div class="prim"><a class="pb" href="#devocionario">Devocionário</a><a class="pb" href="#biblioteca">Biblioteca</a></div><button class="mtog" id="mtog" aria-expanded="false" aria-controls="links" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="nmid"><div class="links" id="links"><a href="#inicio">Hoje</a><a href="#jornada">Jornada</a><a href="#obra">Obra</a></div><div class="prim"><a class="pb" href="#devocionario">Devocionário</a><a class="pb" href="#biblioteca">Biblioteca</a></div></div><div class="nend"><button class="mtog" id="mtog" aria-expanded="false" aria-controls="links" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></nav>
 <main id="home">
 
@@ -584,7 +586,7 @@ details p{padding:0 0 24px;font-size:17px;line-height:1.7;color:#d6cfbd}
 <section class="band" id="creditos" aria-label="Créditos editoriais">
 <div class="wrap cred2">
 <div class="ctit">Créditos editoriais · O Fio da Redenção</div>
-<dl><div><dt>Concepção e organização</dt><dd>Gilmar Zanforlin Junior.</dd></div><div><dt>Edição</dt><dd>1ª edição, 2027. Bauru, SP. Edição independente, de distribuição gratuita.</dd></div><div><dt>Leitura bíblica</dt><dd>Utilize a tradução de sua preferência; algumas edições podem apresentar diferenças na numeração.</dd></div><div style="grid-column:span 2"><dt>Elaboração</dt><dd>A pesquisa, a elaboração textual, a revisão e a diagramação contaram com auxílio de inteligência artificial generativa, sob as diretrizes teológicas e editoriais do organizador. A revisão incorpora avaliação externa assistida por IA, confrontada com o conteúdo dos volumes e referências bíblicas.</dd></div><div><dt>Dados da edição</dt><dd>Esta versão digital ainda não possui ISBN nem ficha catalográfica. Plataforma do projeto: <a href="https://www.ofiodaredencao.com.br">www.ofiodaredencao.com.br</a></dd></div></dl>
+<dl><div><dt>Concepção e organização</dt><dd>Gilmar Zanforlin Junior.</dd></div><div><dt>Edição</dt><dd>1ª edição, 2027. Bauru, SP. Edição independente, de distribuição gratuita.</dd></div><div><dt>Leitura bíblica</dt><dd>Utilize a tradução de sua preferência; algumas edições podem apresentar diferenças na numeração.</dd></div><div style="grid-column:span 2"><dt>Elaboração</dt><dd>A pesquisa, a elaboração textual, a revisão e a diagramação contaram com auxílio de inteligência artificial generativa, sob as diretrizes teológicas e editoriais do organizador. A revisão incorpora avaliação externa assistida por IA, confrontada com o conteúdo dos volumes e referências bíblicas.</dd></div><div><dt>Dados da edição</dt><dd>Esta versão digital ainda não possui ISBN nem ficha catalográfica. Plataforma do projeto: <a href="https://ofiodaredencao.com.br">ofiodaredencao.com.br</a></dd></div></dl>
 </div>
 </section>
 </main>
@@ -745,8 +747,8 @@ details p{padding:0 0 24px;font-size:17px;line-height:1.7;color:#d6cfbd}
 </style>
 <footer class="foot">
 <div class="wrap fgrid">
-<div><div class="q">Um Deus. Uma história. Um Redentor.</div><p style="font:400 14px/1.6 var(--sans);color:#a9a292;margin-top:18px;max-width:28em">O Fio da Redenção. Concepção e organização: Gilmar Zanforlin Junior. 1ª edição, 2027 · Bauru, SP · Distribuição gratuita.<br><a href="https://www.ofiodaredencao.com.br" style="color:#d9ba76">www.ofiodaredencao.com.br</a></p></div>
-<div><h4>Seções</h4><ul class="fx"><li><a href="#devocionario">Devocionário</a></li><li><a href="#biblioteca">Biblioteca</a></li></ul><ul><li><a href="#inicio">Hoje</a></li><li><a href="#jornada">A Jornada</a></li><li><a href="#obra">Sobre a Obra</a></li></ul></div>
+<div><div class="q">Um Deus. Uma história. Um Redentor.</div><p style="font:400 14px/1.6 var(--sans);color:#a9a292;margin-top:18px;max-width:28em">O Fio da Redenção. Concepção e organização: Gilmar Zanforlin Junior. 1ª edição, 2027 · Bauru, SP · Distribuição gratuita.<br><a href="https://ofiodaredencao.com.br" style="color:#d9ba76">ofiodaredencao.com.br</a></p></div>
+<div><h4>Seções</h4><ul class="fx"><li><a href="#devocionario">Devocionário</a></li><li><a href="#biblioteca">Biblioteca</a></li></ul><ul><li><a href="#inicio">Hoje</a></li><li><a href="#jornada">Jornada</a></li><li><a href="#obra">Obra</a></li></ul></div>
 <div><h4>Volumes</h4><ul><li><a href="#volume-1">I · A promessa</a></li><li><a href="#volume-2">II · O Reino</a></li><li><a href="#volume-3">III · A esperança</a></li><li><a href="#volume-4">IV · O cumprimento</a></li></ul></div>
 </div>
 <div class="wrap fcta"><a class="btn" href="#contribua">Compartilhe e contribua</a><span>A obra é gratuita. Ajude a levá-la a mais famílias.</span></div>
@@ -1593,15 +1595,15 @@ function merge(local, base, cloud) {
 
 // ---------- interface ----------
 const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"/></svg>';
+const LOGIN = '<span class="atx">Login</span>';
 const G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 
 let db, auth, A, fs, user = null, ref = null, unsub = null, lastCloud = null, timer = null, busy = false;
 
 function ui() {
-  const nav = document.querySelector(".nav .in");
   const b = document.createElement("button");
-  b.className = "acct"; b.id = "acct"; b.type = "button"; b.setAttribute("aria-label", "Sua conta"); b.innerHTML = ICON;
-  const mt = $("mtog"); nav.insertBefore(b, mt);
+  b.className = "acct"; b.id = "acct"; b.type = "button"; b.setAttribute("aria-label", "Login"); b.innerHTML = ICON + LOGIN;
+  const mt = $("mtog"); mt.parentNode.insertBefore(b, mt);
   b.onclick = () => abrir();
   const d = document.createElement("dialog"); d.id = "contaDlg"; d.className = "cdlg";
   d.setAttribute("aria-labelledby", "cdT");
@@ -1646,8 +1648,8 @@ function toast(h, ms) {
 function fecharToast() { const t = $("ctoast"); t.classList.remove("on"); setTimeout(() => { t.hidden = true }, 250) }
 function marcar() {
   const b = $("acct"); if (!b) return;
-  if (user) { const l = (user.displayName || user.email || "?").trim()[0].toUpperCase(); b.innerHTML = '<span class="ini">' + esc(l) + '</span>'; b.classList.add("logd"); b.setAttribute("aria-label", "Sua conta: " + (user.email || "")) }
-  else { b.innerHTML = ICON; b.classList.remove("logd"); b.setAttribute("aria-label", "Entrar para guardar sua leitura") }
+  if (user) { const l = (user.displayName || user.email || "?").trim()[0].toUpperCase(); b.innerHTML = '<span class="ini">' + esc(l) + '</span><span class="atx">Conta</span>'; b.classList.add("logd"); b.setAttribute("aria-label", "Conta: " + (user.email || "")) }
+  else { b.innerHTML = ICON + LOGIN; b.classList.remove("logd"); b.setAttribute("aria-label", "Login: entrar para guardar sua leitura") }
   document.documentElement.classList.toggle("logado", !!user);
   F.logado = !!user;
 }
