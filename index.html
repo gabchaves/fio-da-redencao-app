@@ -1699,14 +1699,24 @@ async function sair() {
 }
 async function apagar() {
   if (!confirm("Apagar seus dias lidos, suas anotações e sua conta? Isso não pode ser desfeito.")) return;
+  const alvo = ref, conta = user; // pararSync() limpa ref
   try {
+    if (!alvo) throw new Error("sem documento");
     pararSync();
-    await fs.deleteDoc(ref);
-    try { await A.deleteUser(user) } catch (e) { await A.signOut(auth) }
-    ls.del(BKEY); F.set({ r: [], n: {} }, true);
-    $("contaDlg").close();
-    toast('<span>Seus dados foram apagados.</span>', 4000);
-  } catch (e) { alert("Não foi possível apagar agora. Tente de novo em instantes.") }
+    await fs.deleteDoc(alvo);
+  } catch (e) {
+    console.warn("apagar", e);
+    if (user && !ref) iniciarSync().catch(() => {});
+    alert("Não foi possível apagar agora. Tente de novo em instantes.");
+    return;
+  }
+  ls.del(BKEY); F.set({ r: [], n: {} }, true);
+  let contaApagada = true;
+  try { await A.deleteUser(conta) }
+  catch (e) { contaApagada = false; console.warn("apagar conta", e); try { await A.signOut(auth) } catch (e2) {} }
+  $("contaDlg").close();
+  if (contaApagada) toast('<span>Seus dados e sua conta foram apagados.</span>', 4000);
+  else toast('<span>Sua leitura e suas anotações foram apagadas. Por segurança, para apagar também a conta, entre de novo e repita.</span>', 12000);
 }
 
 // ---------- sincronização ----------
