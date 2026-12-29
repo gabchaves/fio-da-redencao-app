@@ -133,6 +133,15 @@ button{font:inherit;color:inherit}
 @media(min-width:701px){.todayc .trow .tshare{flex-basis:100%;justify-content:flex-start;min-height:36px;margin-top:-2px;padding:0;border:0;background:none;color:var(--gold);font-weight:600}.todayc .trow .tshare:hover{color:#fff;background:none}}
 .shm{margin:0;font:400 13.5px/1.45 var(--sans);color:var(--mute)}
 .shm:empty{display:none}
+
+.addhome{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin-top:14px;padding:0 16px;border-radius:10px;border:1px dashed #c9a75e8c;background:#c9a75e14;color:#efe9d8;font:600 15px var(--sans);cursor:pointer}
+.addhome[hidden]{display:none}
+.addhome svg{color:var(--gold)}
+.mhome[hidden]{display:none!important}
+@media(min-width:701px){.mhome{display:none!important}}
+.ahp{margin:0;font:400 15px/1.5 var(--sans);color:var(--mute)}
+.ahol{margin:0;padding-left:22px;display:grid;gap:10px;font:400 15.5px/1.45 var(--sans);color:var(--ink)}
+.ahbox .shgo{min-height:48px;border-radius:8px;font:600 15px var(--sans);cursor:pointer}
 </style>
 </head>
 <body>
@@ -171,7 +180,7 @@ button{font:inherit;color:inherit}
 </style>
 <nav class="nav" aria-label="Seções"><div class="in">
 <a class="brand" href="#inicio" aria-label="Início"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="#c9a75e"/><path d="M11 4v14M7 8.5h8" stroke="#c9a75e" stroke-width="1.3" stroke-linecap="round"/></svg><span>O Fio da Redenção</span></a>
-<div class="nmid"><div class="links" id="links"><a href="#inicio">Hoje</a><a href="#jornada">Jornada</a><a href="#obra">Obra</a></div><div class="prim"><a class="pb" href="#devocionario">Devocionário</a><a class="pb" href="#biblioteca">Biblioteca</a></div></div><div class="nend"><button class="mtog" id="mtog" aria-expanded="false" aria-controls="links" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<div class="nmid"><div class="links" id="links"><a href="#inicio">Hoje</a><a href="#jornada">Jornada</a><a href="#obra">Obra</a><a href="#" class="mhome" id="addHome2" hidden>Adicionar à tela inicial</a></div><div class="prim"><a class="pb" href="#devocionario">Devocionário</a><a class="pb" href="#biblioteca">Biblioteca</a></div></div><div class="nend"><button class="mtog" id="mtog" aria-expanded="false" aria-controls="links" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></nav>
 <main id="home">
 
@@ -219,6 +228,7 @@ button{font:inherit;color:inherit}
 <p class="sub">Um plano de leitura bíblica em família, de Gênesis a Apocalipse, em quatro volumes e 365 dias.</p>
 <p class="cred">Concepção e organização de Gilmar Zanforlin Junior · Distribuição gratuita</p>
 <div class="sp"></div><div class="today todayc" id="today" aria-live="polite"></div>
+<button class="addhome" id="addHome" type="button" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8.5v6M9 11.5h6"/></svg><span>Adicionar à tela inicial</span></button>
 </div>
 <div class="beadbox">
 <div class="bhead"><div><div class="lab" style="margin-bottom:6px">Seu ano de leitura</div><div class="pct" id="pct">0%</div></div><small class="cnt" id="cnt">0 de 365 dias</small></div>
@@ -1573,9 +1583,38 @@ $("bkClose").onclick=()=>{$("bk").hidden=true};
 $("bk").addEventListener("click",e=>{if(e.target.id==="bk")$("bk").hidden=true});
 $("bkCopy").onclick=async()=>{const t=$("bkOut");try{await navigator.clipboard.writeText(t.value);$("bkMsg").textContent="Código copiado."}catch(e){t.focus();t.select();$("bkMsg").textContent="Selecione o código e copie manualmente."}};
 $("bkApply").onclick=()=>{try{const o=dec($("bkIn").value.replace(/^FIO27:/,""));if(!Array.isArray(o.r))throw 0;read=new Set(o.r.filter(i=>Number.isInteger(i)&&i>=0&&i<365));notes=typeof o.n==="object"&&o.n?o.n:{};save();saveNotes();drawAll();$("bkMsg").textContent="Progresso restaurado: "+read.size+" dias lidos."}catch(e){$("bkMsg").textContent="Código inválido. Confira se colou o código inteiro."}};
+/* ---------- atalho na tela inicial do celular ---------- */
 let instEv=null;
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;$("instApp").hidden=false});
-$("instApp").onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$("instApp").hidden=true};
+const AH={
+  sozinho:()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true,
+  celular:()=>matchMedia("(pointer: coarse)").matches||matchMedia("(max-width: 700px)").matches,
+  ios:()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
+  mostrar(){const v=AH.celular()&&!AH.sozinho();["addHome","addHome2"].forEach(i=>{const b=$(i);if(b)b.hidden=!v})}
+};
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;AH.mostrar()});
+window.addEventListener("appinstalled",()=>{instEv=null;["addHome","addHome2"].forEach(i=>{const b=$(i);if(b)b.hidden=true});ahFechar()});
+function ahFechar(){const d=$("ahd");if(d&&!d.hidden){d.hidden=true;document.documentElement.classList.remove("shopen")}}
+function ahPassos(){
+  const SH='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5"/></svg>';
+  const DOTS='<b style="letter-spacing:1px">⋮</b>';
+  return AH.ios()
+    ?'<li>Toque no botão '+SH+' <b>Compartilhar</b>, na barra do Safari.</li><li>Role a lista e toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>, no canto de cima.</li>'
+    :'<li>Toque no menu '+DOTS+' do navegador, no canto de cima.</li><li>Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.</li><li>Confirme em <b>Adicionar</b>.</li>';
+}
+async function ahAbrir(e){
+  if(e)e.preventDefault();
+  const mt=$("mtog");if(mt&&mt.getAttribute("aria-expanded")==="true")mt.click();
+  if(instEv){instEv.prompt();try{await instEv.userChoice}catch(_){}instEv=null;return}
+  let d=$("ahd");
+  if(!d){d=document.createElement("div");d.className="shd";d.id="ahd";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","ahT");document.body.appendChild(d);
+    d.addEventListener("click",ev=>{if(ev.target===d||ev.target.closest("[data-ahx]"))ahFechar()})}
+  d.innerHTML='<div class="shbox ahbox"><button class="shx" type="button" data-ahx aria-label="Fechar">×</button><h2 id="ahT">Adicionar à tela inicial</h2><p class="ahp">Fica um atalho com a cruz do Fio da Redenção, que abre o site direto no devocional, como um app.</p><ol class="ahol">'+ahPassos()+'</ol><button class="shgo" type="button" data-ahx>Entendi</button></div>';
+  d.hidden=false;document.documentElement.classList.add("shopen");
+}
+["addHome","addHome2"].forEach(i=>{const b=$(i);if(b)b.onclick=ahAbrir});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")ahFechar()});
+window.addEventListener("hashchange",ahFechar);
+AH.mostrar();
 if(document.querySelector('link[rel="manifest"]')&&"serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 
 /* ---------- imagem para compartilhar o devocional ---------- */
