@@ -103,6 +103,36 @@ button{font:inherit;color:inherit}
 .ctoast.on{transform:translate(-50%,0);opacity:1}
 .ctoast button{flex:none;min-height:36px;padding:0 14px;border-radius:6px;border:1px solid #c9a75e80;background:#c9a75e1f;color:#fff;font:600 14px var(--sans);cursor:pointer}
 .ctoast .tx{border:0;background:none;padding:0 8px;font-size:22px;color:#cfc8b4}
+
+.rshb{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #c9a75e8c;background:#c9a75e1f;color:#f4eedd;font:600 14px var(--sans);cursor:pointer}
+.rshb:hover{background:#c9a75e3d}
+.rshare{border-color:var(--line);color:var(--ink)}
+.shopen,.shopen body{overflow:hidden}
+.shd{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:#0b100ed9;backdrop-filter:blur(3px)}
+.shd[hidden]{display:none}
+.shbox{position:relative;display:flex;flex-direction:column;gap:14px;width:min(440px,100%);max-height:100%;overflow:auto;padding:26px 22px 20px;border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px #0008}
+.shbox h2{margin:0;padding-right:40px;font:400 26px/1.15 var(--serif)}
+.shx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:28px;line-height:1;cursor:pointer}
+.shx:hover{background:var(--paper)}
+.shopts{display:flex;flex-wrap:wrap;gap:8px}
+.shseg{display:inline-flex;padding:3px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.shseg button{white-space:nowrap;min-height:34px;padding:0 11px;border:0;border-radius:999px;background:none;color:var(--mute);font:500 13.5px var(--sans);cursor:pointer}
+.shseg button[aria-pressed=true]{background:var(--cover);color:#f4eedd}
+.shprev{display:flex;justify-content:center;padding:14px;border-radius:10px;background:var(--paper)}
+.shprev img{display:block;height:min(48dvh,470px);aspect-ratio:9/16;width:auto;max-width:100%;object-fit:contain;border-radius:6px;box-shadow:0 8px 26px #0004;background:#1a2622}
+.shd.sq .shprev img{aspect-ratio:1;height:auto;width:min(100%,340px)}
+.shbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shbtns button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:8px;font:600 15px var(--sans);cursor:pointer}
+.shgo{border:1px solid var(--cover);background:var(--cover);color:#f4eedd}
+.shsave{border:1px solid var(--line);background:none;color:var(--ink)}
+.shcor button{display:inline-flex;align-items:center;justify-content:center;padding:0 9px}
+.shcor button i{display:block;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(127,127,127,.45)}
+.shcor button[aria-pressed=true] i{box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
+.shseg button[aria-pressed=true]{background:light-dark(var(--cover),var(--gold));color:light-dark(#f4eedd,#1a1408)}
+.tshare{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+@media(min-width:701px){.todayc .trow .tshare{flex-basis:100%;justify-content:flex-start;min-height:36px;margin-top:-2px;padding:0;border:0;background:none;color:var(--gold);font-weight:600}.todayc .trow .tshare:hover{color:#fff;background:none}}
+.shm{margin:0;font:400 13.5px/1.45 var(--sans);color:var(--mute)}
+.shm:empty{display:none}
 </style>
 </head>
 <body>
@@ -1306,7 +1336,7 @@ function pickDay(){
 }
 function drawToday(){
   const [x,head,note]=pickDay();const done=read.has(x.i);
-  const html='<div class="lab">'+esc(head)+'</div><div class="tref">'+esc(x.r)+'</div><div class="ttheme">'+esc(x.t)+'</div>'+(note?'<div class="tcount">'+esc(note)+'</div>':'')+'<div class="tmeta"><span>Volume '+RN[x.v]+' · '+VN[x.v]+'</span><span>'+cap(x.c)+'</span><span>p. '+x.p+'</span></div><div class="trow"><a class="btn" href="#dia-'+(x.i+1)+'">Ler o devocional</a><button class="btn ghost tmark" data-i="'+x.i+'">'+(done?"Lido · desmarcar":"Marcar como lido")+'</button></div>';
+  const html='<div class="lab">'+esc(head)+'</div><div class="tref">'+esc(x.r)+'</div><div class="ttheme">'+esc(x.t)+'</div>'+(note?'<div class="tcount">'+esc(note)+'</div>':'')+'<div class="tmeta"><span>Volume '+RN[x.v]+' · '+VN[x.v]+'</span><span>'+cap(x.c)+'</span><span>p. '+x.p+'</span></div><div class="trow"><a class="btn" href="#dia-'+(x.i+1)+'">Ler o devocional</a><button class="btn ghost tmark" data-i="'+x.i+'">'+(done?"Lido · desmarcar":"Marcar como lido")+'</button><button class="btn ghost tshare" type="button" data-share="'+(x.i+1)+'">'+SHICO+'Compartilhar</button></div>';
   document.querySelectorAll(".todayc").forEach(el=>{el.innerHTML=html});
   document.querySelectorAll(".goHoje").forEach(g=>{g.href="#dia-"+(x.i+1)});
 }
@@ -1403,14 +1433,14 @@ function bindMemo(){const t=$("memo");if(!t)return;t.addEventListener("input",()
 async function rDay(n){
   const x=DAYS[n-1],v=x.v;const D=(await getDias(v+1))[n];await getObra();
   const done=read.has(x.i);
-  let h=ban(v,"Dia "+pad(n,3)+" · "+longDate(x)+" · Volume "+RN[v],esc(D.title));
+  let h=ban(v,"Dia "+pad(n,3)+" · "+longDate(x)+" · Volume "+RN[v],esc(D.title),"",'<button class="rshb" type="button" data-share="'+n+'">'+SHICO+'Compartilhar'+'</button>');
   h+='<article class="rtext" style="--c:'+VC[v]+';--vc:'+VT[v]+'"><dl class="rref"><div class="big"><dt>Leitura principal</dt><dd>'+esc(D.lei)+'</dd></div><div><dt>Texto-chave</dt><dd>'+esc(D.key)+'</dd></div><div><dt>Conexões com o '+esc(D.ntl)+'</dt><dd>'+esc(D.nt)+'</dd></div></dl>';
   if(D.note)h+='<div class="rnote"><b>Nota:</b> '+esc(D.note)+'</div>';
   const fs=FB[n]||[];
   if(fs.length)h+='<div class="rcards">'+fs.map(f=>'<a class="rcard" href="#ficha-'+f.id+'"><span class="k">Antes de ler · Ficha bíblica '+pad(f.num,2)+'</span><b>'+esc(f.book)+'</b><span>'+esc(f.meta)+'</span></a>').join("")+'</div>';
   h+=sec("Compreendendo as Escrituras",D.comp)+sec("O fio da redenção · olhando para Jesus",D.fio)+sec("Doutrina do dia",D.dout)+sec("Conversando em família",D.conv,"q")+sec("Vivendo a Palavra",D.viv)+sec("Oração",D.ora,"pr");
   h+=memo("d"+n,"Leitura concluída · Uma verdade que quero lembrar");
-  h+='<div class="racts"><button class="rdone" id="rdone" aria-pressed="'+done+'">'+(done?check.replace('stroke-width','stroke="currentColor" width="20" height="20" stroke-width')+" Leitura concluída":"Marcar leitura como concluída")+'</button></div>';
+  h+='<div class="racts"><button class="rdone" id="rdone" aria-pressed="'+done+'">'+(done?check.replace('stroke-width','stroke="currentColor" width="20" height="20" stroke-width')+" Leitura concluída":"Marcar leitura como concluída")+'</button><button class="rdone rshare" type="button" data-share="'+n+'">'+SHICO+'Compartilhar resumo</button></div>';
   const r=RA[n];
   if(r||n===365){const rr=r||OBRA.anual;h+='<div class="rcards"><a class="rcard" href="#catequese-'+rr.id+'"><span class="k">'+(r?"Revisão semanal "+pad(r.num,2):"Catequese anual")+' · Guardar no coração</span><b>'+esc(rr.q)+'</b></a></div>';if(r&&n===365)h+='<div class="rcards"><a class="rcard" href="#catequese-52"><span class="k">Catequese anual</span><b>'+esc(OBRA.anual.q)+'</b></a></div>'}
   const pv=DAYS[n-2],nx=DAYS[n];
@@ -1547,6 +1577,201 @@ let instEv=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;$("instApp").hidden=false});
 $("instApp").onclick=async()=>{if(!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;$("instApp").hidden=true};
 if(document.querySelector('link[rel="manifest"]')&&"serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+
+/* ---------- imagem para compartilhar o devocional ---------- */
+const SHICO='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5"/></svg>';
+const SHT={dout:"Doutrina do dia",conv:"Conversando em família",viv:"Vivendo a Palavra",ora:"Oração"};
+const SHB={dout:"Doutrina",conv:"Conversa",viv:"Para viver",ora:"Oração"};
+const SH={n:1,f:"s",t:"dout",c:"verde",cv:null};
+const SHTH={
+  verde:{sw:"#3f7a5c",nome:"Verde",bg1:"#24352e",bg2:"#121a17",gold:"#c9a75e",cream:"#f4eedd",hi:"#fbf6e8",soft:"#cfc8b4",glow:"201,167,94",eng:.6,scr:.07},
+  creme:{sw:"#f3e7c9",nome:"Creme",bg1:"#f6f0e1",bg2:"#e4d8bd",gold:"#8a6623",cream:"#2a2b25",hi:"#1d2a26",soft:"#5f5b4f",glow:"255,255,255",eng:.34,scr:0},
+  noite:{sw:"#3b63a3",nome:"Noite",bg1:"#22304a",bg2:"#0d1320",gold:"#d1b06a",cream:"#eef0f4",hi:"#ffffff",soft:"#b9c1cf",glow:"209,176,106",eng:.55,scr:.06},
+  vinho:{sw:"#9c3a4c",nome:"Vinho",bg1:"#4a242c",bg2:"#1b0c10",gold:"#d6b26c",cream:"#f5ebe4",hi:"#fff7f0",soft:"#d4c2bb",glow:"214,178,108",eng:.55,scr:.06},
+  terra:{sw:"#a8743e",nome:"Terra",bg1:"#5a432b",bg2:"#211710",gold:"#e0bd78",cream:"#f6eddc",hi:"#fff8ea",soft:"#d8c9ae",glow:"224,189,120",eng:.5,scr:.06}
+};
+let SHC=SHTH.verde;
+const shImgs={};
+function shLoad(src){if(shImgs[src])return shImgs[src];return shImgs[src]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+// quebra de linha cuidadosa: evita palavra sozinha na última linha e linha terminando em artigo/preposição
+const SHSTOP=new Set("a o as os um uma uns umas e é de da do das dos em no na nos nas ao aos à às para pra por pelo pela pelos pelas com sem que se sua seu suas seus nosso nossa meu minha teu tua".split(" "));
+function shWrap(c,t,w,bal){
+  const out=[];
+  String(t).split("\n").forEach(par=>{
+    const ws=par.split(/\s+/).filter(Boolean),m=ws.length;if(!m){out.push("");return}
+    const sp=c.measureText(" ").width,wd=ws.map(x=>c.measureText(x).width);
+    const best=new Array(m+1).fill(Infinity),from=new Array(m+1).fill(0);best[0]=0;
+    for(let j=1;j<=m;j++){
+      let lw=-sp;
+      for(let i=j-1;i>=0;i--){
+        lw+=wd[i]+sp;
+        if(lw>w&&i<j-1)break;
+        const last=j===m,n=j-i;
+        let cost=40;
+        const slack=Math.max(0,(w-lw)/w);
+        if(!last||bal)cost+=slack*slack*100;
+        if(!last&&SHSTOP.has(ws[j-1].toLowerCase().replace(/[^a-zà-ú]/g,"")))cost+=120;
+        if(last&&n===1&&m>1)cost+=300;
+        if(bal&&!last&&n===1&&m>2)cost+=300;
+        if(lw>w)cost+=1e6;
+        if(best[i]+cost<best[j]){best[j]=best[i]+cost;from[j]=i}
+      }
+    }
+    const lines=[];for(let j=m;j>0;j=from[j])lines.unshift(ws.slice(from[j],j).join(" "));
+    out.push(...lines);
+  });
+  return out;
+}
+function shLogo(c,x,y,s){
+  c.save();c.strokeStyle=SHC.gold;c.lineCap="round";
+  c.lineWidth=s*.035;c.beginPath();c.arc(x+s/2,y+s/2,s*.47,0,7);c.stroke();
+  c.globalAlpha=.7;c.lineWidth=s*.02;c.beginPath();c.arc(x+s/2,y+s/2,s*.41,0,7);c.stroke();c.globalAlpha=1;
+  c.lineWidth=s*.055;c.beginPath();c.moveTo(x+s/2,y+s*.2);c.lineTo(x+s/2,y+s*.8);c.moveTo(x+s*.36,y+s*.38);c.lineTo(x+s*.64,y+s*.38);c.stroke();c.restore();
+}
+function shBook(c,x,y,d){
+  // círculo dourado com livro aberto
+  c.save();const cx=x+d/2,cy=y+d/2,u=d/64;
+  c.fillStyle="rgba("+SHC.glow+",.14)";c.fillStyle=SHC.scr===0?"rgba(138,102,35,.10)":"rgba(201,167,94,.14)";c.beginPath();c.arc(cx,cy,d/2,0,7);c.fill();
+  c.strokeStyle=SHC.gold;c.lineWidth=Math.max(1.5,2*u);c.beginPath();c.arc(cx,cy,d/2-u,0,7);c.stroke();
+  c.lineWidth=Math.max(1.8,2.6*u);c.lineJoin="round";c.lineCap="round";
+  c.beginPath();c.moveTo(cx,cy-9*u);c.bezierCurveTo(cx-5*u,cy-13*u,cx-12*u,cy-14*u,cx-18*u,cy-13*u);c.lineTo(cx-18*u,cy+11*u);c.bezierCurveTo(cx-12*u,cy+10*u,cx-5*u,cy+11*u,cx,cy+15*u);
+  c.bezierCurveTo(cx+5*u,cy+11*u,cx+12*u,cy+10*u,cx+18*u,cy+11*u);c.lineTo(cx+18*u,cy-13*u);c.bezierCurveTo(cx+12*u,cy-14*u,cx+5*u,cy-13*u,cx,cy-9*u);c.closePath();c.stroke();
+  c.beginPath();c.moveTo(cx,cy-9*u);c.lineTo(cx,cy+15*u);c.stroke();
+  c.lineWidth=Math.max(1,1.6*u);c.globalAlpha=.75;
+  [[-13,-6],[-13,0],[-13,6]].forEach(([a,b])=>{c.beginPath();c.moveTo(cx+a*u,cy+b*u);c.lineTo(cx-5*u,cy+(b+.8)*u);c.stroke();c.beginPath();c.moveTo(cx-a*u,cy+b*u);c.lineTo(cx+5*u,cy+(b+.8)*u);c.stroke()});
+  c.restore();
+}
+const SHLV={Gn:"Gênesis","Êx":"Êxodo",Lv:"Levítico",Nm:"Números",Dt:"Deuteronômio",Js:"Josué",Jz:"Juízes",Rt:"Rute","1Sm":"1 Samuel","2Sm":"2 Samuel","1Rs":"1 Reis","2Rs":"2 Reis","1Cr":"1 Crônicas","2Cr":"2 Crônicas",Ed:"Esdras",Ne:"Neemias",Et:"Ester","Jó":"Jó",Sl:"Salmos",Pv:"Provérbios",Ec:"Eclesiastes",Ct:"Cânticos",Is:"Isaías",Jr:"Jeremias",Lm:"Lamentações",Ez:"Ezequiel",Dn:"Daniel",Os:"Oseias",Jl:"Joel",Am:"Amós",Ob:"Obadias",Jn:"Jonas",Mq:"Miqueias",Na:"Naum",Hc:"Habacuque",Sf:"Sofonias",Ag:"Ageu",Zc:"Zacarias",Ml:"Malaquias",Mt:"Mateus",Mc:"Marcos",Lc:"Lucas",Jo:"João",At:"Atos",Rm:"Romanos","1Co":"1 Coríntios","2Co":"2 Coríntios",Gl:"Gálatas",Ef:"Efésios",Fp:"Filipenses",Cl:"Colossenses","1Ts":"1 Tessalonicenses","2Ts":"2 Tessalonicenses","1Tm":"1 Timóteo","2Tm":"2 Timóteo",Tt:"Tito",Fm:"Filemom",Hb:"Hebreus",Tg:"Tiago","1Pe":"1 Pedro","2Pe":"2 Pedro","1Jo":"1 João","2Jo":"2 João","3Jo":"3 João",Jd:"Judas",Ap:"Apocalipse"};
+function shLivros(t){return String(t).replace(/(^|[;,]\s*)(\d?[A-Za-zÀ-ú]+)(?=\s)(\s+)([\d:–\-,]+)/g,(m,a,b,sp,r)=>{let n=SHLV[b];if(!n)return m;if(b==="Sl"&&!/[–\-,]/.test(r))n="Salmo";return a+n+" "+r})}
+// doutrina longa: fica só a primeira frase, seguida de (...)
+const SHMAX=200;
+function shCurta(t){t=String(t||"").trim();if(t.length<=SHMAX)return t;const m=t.match(/^.+?[.!?](?=\s+[A-ZÀ-Ú0-9“"])/);return m&&m[0].length<t.length?m[0]+" (...)":t}
+async function shRender(n,f,t,th){SHC=SHTH[th||"verde"]||SHTH.verde;
+  const x=DAYS[n-1],v=x.v,D=(await getDias(v+1))[n];
+  const S=f==="s",W=1080,H=S?1920:1080,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  try{await Promise.all(['300 80px Newsreader','400 50px Newsreader','italic 400 50px Newsreader','600 28px "Instrument Sans"','400 28px "Instrument Sans"'].map(q=>document.fonts.load(q)))}catch(e){}
+  // fundo
+  let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,SHC.bg1);g.addColorStop(1,SHC.bg2);c.fillStyle=g;c.fillRect(0,0,W,H);
+  g=c.createRadialGradient(W*.15,0,0,W*.15,0,W*1.1);g.addColorStop(0,"rgba("+SHC.glow+",.16)");g.addColorStop(1,"rgba("+SHC.glow+",0)");c.fillStyle=g;c.fillRect(0,0,W,H);
+  // gravura do volume, esmaecida
+  try{
+    const im=await shLoad(IMG[v]);const o=document.createElement("canvas");o.width=W;o.height=H;const oc=o.getContext("2d");
+    const ah=S?H*.62:H,aw=S?W:W*.62,ax=S?0:W-aw,ay=S?H-ah:0,sc=Math.max(aw/im.width,ah/im.height),iw=im.width*sc,ih=im.height*sc;
+    oc.drawImage(im,ax+(aw-iw)/2,ay+(ah-ih)*.35,iw,ih);
+    oc.globalCompositeOperation="destination-in";
+    const m=S?oc.createLinearGradient(0,ay,0,H):oc.createLinearGradient(ax,0,W,0);m.addColorStop(0,"rgba(0,0,0,0)");m.addColorStop(.55,"rgba(0,0,0,1)");m.addColorStop(1,"rgba(0,0,0,1)");
+    oc.fillStyle=m;oc.fillRect(0,0,W,H);
+    c.save();c.globalAlpha=SHC.eng;c.globalCompositeOperation="multiply";c.drawImage(o,0,0);c.restore();
+    c.save();if(SHC.scr){c.globalAlpha=SHC.scr;c.globalCompositeOperation="screen";c.drawImage(o,0,0)}c.restore();
+  }catch(e){}
+  // moldura dupla
+  c.strokeStyle=SHC.gold;c.globalAlpha=.5;c.lineWidth=2;const fi=S?46:38;c.strokeRect(fi,fi,W-2*fi,H-2*fi);
+  c.globalAlpha=.24;c.strokeRect(fi+12,fi+12,W-2*fi-24,H-2*fi-24);c.globalAlpha=1;
+  // marca
+  const X=S?112:96,MW=W-2*X;
+  // conteúdo
+  c.textBaseline="alphabetic";
+  const kick=("Dia "+pad(n,3)+" · "+x.d+" de "+MN[x.m].toLowerCase()+" de 2027").toUpperCase();
+  const meta="Leitura do dia: "+shLivros(D.lei);
+  // doutrina e oração juntas
+  // doutrina e oração
+  const secs=[["Doutrina",shCurta(D.dout),false],["Oração",String(D.ora||"").trim(),true]].filter(q=>q[1]);
+  // assinatura embaixo: respiro igual entre a linha e a moldura
+  // rodapé em faixa horizontal. No quadrado fica preso embaixo; nos Stories acompanha o conteúdo
+  // e deixa livre a faixa inferior que o Instagram cobre.
+  const ic=S?76:60,fg=S?46:36,fH=2*fg+ic,gF=S?72:44;
+  const fin=H-(S?46:38)-12,SAFE=S?1660:fin;
+  let fy=SAFE-fH;
+  const top=S?250:112,bot=fy-gF;
+  const k=S?1:.8;
+  const gK=16*k, gM=30*k, gR=S?88:56, gL=26*k, gS=S?62:38, gRef=S?66:48;
+  let tf=Math.round(84*k),bf=Math.round(50*k),tl,bls,hA,hB2;
+  for(let i=0;i<50;i++){
+    c.font="300 "+tf+"px Newsreader";tl=shWrap(c,D.title,MW,true);
+    bls=secs.map(q=>{c.font=(q[2]?"italic ":"")+"400 "+bf+"px Newsreader";return shWrap(c,q[1],MW)});
+    hA=34*k+gK+tl.length*tf*1.08+gM+36*k;
+    hB2=2+gR+bls.reduce((h,bl,j)=>h+(j?gS:0)+34*k+gL+bl.length*bf*1.4+(secs[j][3]?gRef:0),0);
+    if(hA+gR+hB2<=bot-top)break;
+    bf=Math.max(26,bf-1);if(bf<=34*k)tf=Math.max(50*k,tf-3);
+  }
+  const free=bot-top-hA-hB2;
+  const yA=top+Math.max(0,(free-gR)*(S?.3:.22));
+  let y=yA;
+  c.fillStyle=SHC.gold;c.font="600 "+Math.round(34*k)+"px \"Instrument Sans\"";if("letterSpacing" in c)c.letterSpacing="2px";c.fillText(kick,X,y+30*k);if("letterSpacing" in c)c.letterSpacing="0px";
+  y+=34*k+gK;
+  c.fillStyle=SHC.hi;c.font="300 "+tf+"px Newsreader";tl.forEach(l=>{y+=tf*1.08;c.fillText(l,X,y-tf*.2)});
+  y+=gM;c.fillStyle=SHC.soft;let mf=Math.round(36*k);c.font="500 "+mf+"px \"Instrument Sans\"";
+  while(c.measureText(meta).width>MW&&mf>20){mf--;c.font="500 "+mf+"px \"Instrument Sans\""}
+  c.fillText(meta,X,y+mf*.8);y+=36*k;
+  y+=gR;
+  c.fillStyle=SHC.gold;c.fillRect(X,y,72,2);y+=2+gR;
+  secs.forEach((q,j)=>{
+    if(j)y+=gS;
+    c.fillStyle=SHC.gold;c.font="600 "+Math.round(34*k)+"px \"Instrument Sans\"";c.fillText(q[0],X,y+30*k);y+=34*k+gL;
+    c.fillStyle=SHC.cream;c.font=(q[2]?"italic ":"")+"400 "+bf+"px Newsreader";bls[j].forEach(l=>{y+=bf*1.4;c.fillText(l,X,y-bf*.32)});
+    if(q[3]){c.fillStyle=SHC.soft;c.font="400 "+Math.round(29*k)+"px \"Instrument Sans\"";c.fillText(q[3],X,y+gRef*.78);y+=gRef}
+  });
+  // assinatura: marca + convite, tudo junto embaixo
+  c.textBaseline="alphabetic";
+  if(S)fy=Math.min(fy,y+gF);
+  c.save();c.strokeStyle=SHC.gold;c.globalAlpha=.32;c.lineWidth=2;c.beginPath();c.moveTo(X,fy);c.lineTo(W-X,fy);c.stroke();c.restore();
+  const gy=fy+fg;
+  shLogo(c,X,gy,ic);
+  {
+    // quadrado: marca à esquerda, convite à direita, numa faixa só
+    const z=S?1.2:1,cy=gy+ic/2,tx=X+ic+18*z;
+    c.font="400 "+Math.round(34*z)+"px Newsreader";c.fillStyle=SHC.hi;const w1=c.measureText("O Fio da ").width;c.fillText("O Fio da ",tx,cy+11*z);c.fillStyle=SHC.gold;c.fillText("Redenção",tx+w1,cy+11*z);
+    const R1="Leia o devocional completo",u="ofiodaredencao.com.br";
+    const fu="600 "+Math.round(24*z)+"px \"Instrument Sans\"";c.font=fu;if("letterSpacing" in c)c.letterSpacing=(1.2*z)+"px";const wu=c.measureText(u).width;if("letterSpacing" in c)c.letterSpacing="0px";
+    c.font="400 "+Math.round(22*z)+"px \"Instrument Sans\"";const w2=c.measureText(R1).width,rx=W-X;
+    c.fillStyle=SHC.soft;c.fillText(R1,rx-w2,cy-6*z);
+
+    c.font=fu;if("letterSpacing" in c)c.letterSpacing=(1.2*z)+"px";c.fillStyle=SHC.hi;c.fillText(u,rx-wu,cy+24*z);if("letterSpacing" in c)c.letterSpacing="0px";
+  }
+  return cv;
+}
+function shUI(){
+  if($("shd"))return;
+  const d=document.createElement("div");d.className="shd";d.id="shd";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","shdT");
+  d.innerHTML='<div class="shbox"><button class="shx" id="shx" type="button" aria-label="Fechar">×</button><h2 id="shdT">Compartilhar o devocional</h2>'+
+    '<div class="shopts"><div class="shseg" id="shF" role="group" aria-label="Formato"><button type="button" data-f="s">Stories</button><button type="button" data-f="q">Quadrado</button></div>'+
+    '<div class="shseg shcor" id="shC" role="group" aria-label="Cor de fundo">'+Object.keys(SHTH).map(k=>'<button type="button" data-c="'+k+'" aria-label="'+SHTH[k].nome+'" title="'+SHTH[k].nome+'"><i style="background:'+SHTH[k].sw+'"></i></button>').join("")+'</div></div>'+
+    '<div class="shprev"><img id="shImg" alt="Prévia da imagem para compartilhar"></div>'+
+    '<div class="shbtns"><button class="shgo" id="shGo" type="button">'+SHICO+'Compartilhar</button><button class="shsave" id="shSave" type="button">Salvar imagem</button></div><p class="shm" id="shM" aria-live="polite"></p></div>';
+  document.body.appendChild(d);
+  const close=()=>{d.hidden=true;document.documentElement.classList.remove("shopen")};
+  $("shx").onclick=close;d.addEventListener("click",e=>{if(e.target===d)close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!d.hidden){e.stopImmediatePropagation();close()}},true);
+  $("shF").onclick=e=>{const b=e.target.closest("button");if(b){SH.f=b.dataset.f;shDraw()}};
+  $("shC").onclick=e=>{const b=e.target.closest("button");if(b){SH.c=b.dataset.c;shDraw()}};
+  $("shGo").onclick=shShare;$("shSave").onclick=shSave;
+}
+let shTok=0;
+async function shDraw(){
+  const tk=++shTok;
+  document.querySelectorAll("#shF button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===SH.f));
+  document.querySelectorAll("#shC button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===SH.c));
+  $("shd").classList.toggle("sq",SH.f==="q");$("shM").textContent="";
+  const cv=await shRender(SH.n,SH.f,SH.t,SH.c);if(tk!==shTok)return;
+  SH.cv=cv;$("shImg").src=cv.toDataURL("image/jpeg",.86);
+}
+function shOpen(n){shUI();SH.n=n;$("shd").hidden=false;document.documentElement.classList.add("shopen");shDraw()}
+const shName=()=>"fio-da-redencao-dia-"+pad(SH.n,3)+(SH.f==="s"?"-stories":"-quadrado")+".jpg";
+const shBlob=()=>new Promise(ok=>SH.cv.toBlob(ok,"image/jpeg",.92));
+async function shShare(){
+  if(!SH.cv)return;const b=await shBlob(),file=new File([b],shName(),{type:"image/jpeg"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:"O Fio da Redenção · Dia "+pad(SH.n,3),text:"ofiodaredencao.com.br"})}catch(e){if(e&&e.name!=="AbortError")$("shM").textContent="Não foi possível abrir o compartilhamento. Use \"Salvar imagem\"."}
+  }else{await shSave();$("shM").textContent="Este navegador não compartilha imagens direto. A imagem foi salva: envie pelo WhatsApp ou poste nos Stories a partir da galeria."}
+}
+async function shSave(){
+  if(!SH.cv)return;const b=await shBlob();
+  if(DL){try{await DL.save({filename:shName(),data:b});$("shM").textContent="Imagem salva.";return}catch(e){if(e&&e.code==="declined"){$("shM").textContent="Download cancelado.";return}}}
+  const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=shName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  $("shM").textContent="Imagem salva.";
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-share]");if(b)shOpen(+b.dataset.share)});
+window.addEventListener("hashchange",()=>{const d=$("shd");if(d&&!d.hidden){d.hidden=true;document.documentElement.classList.remove("shopen")}});
 
 /* ---------- eventos e início ---------- */
 $("days").addEventListener("click",e=>{const b=e.target.closest(".chk");if(b)toggle(+b.dataset.i)});
