@@ -175,6 +175,10 @@ button{font:inherit;color:inherit}
 .pvb p{font-size:15px;line-height:1.5;color:var(--mute);margin:0}
 .pvol .pfoot{padding:16px;flex-direction:column;align-items:stretch;gap:10px}.pvol .pbtn{width:100%}
 .pvt{display:flex;flex-direction:column;line-height:1.25}.pvt b{font:600 14.5px var(--sans)}.pvt small{font:400 13px var(--sans);opacity:.88}
+
+.bref{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--gold) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.bref:hover{color:var(--goldink,#8a6623);text-decoration-color:var(--gold)}
+.rtext p.rnaa,.rnaa{margin:-4px 0 26px;font:400 13.5px/1.4 var(--sans);color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1478,7 +1482,7 @@ async function rDay(n){
   const x=DAYS[n-1],v=x.v;const D=(await getDias(v+1))[n];await getObra();
   const done=read.has(x.i);
   let h=ban(v,"Dia "+pad(n,3)+" · "+longDate(x)+" · Volume "+RN[v],esc(D.title),"",'<button class="rshb" type="button" data-share="'+n+'">'+SHICO+'Compartilhar'+'</button>');
-  h+='<article class="rtext" style="--c:'+VC[v]+';--vc:'+VT[v]+'"><dl class="rref"><div class="big"><dt>Leitura principal</dt><dd>'+esc(D.lei)+'</dd></div><div><dt>Texto-chave</dt><dd>'+esc(D.key)+'</dd></div><div><dt>Conexões com o '+esc(D.ntl)+'</dt><dd>'+esc(D.nt)+'</dd></div></dl>';
+  h+='<article class="rtext" style="--c:'+VC[v]+';--vc:'+VT[v]+'"><dl class="rref"><div class="big"><dt>Leitura principal</dt><dd>'+esc(D.lei)+'</dd></div><div><dt>Texto-chave</dt><dd>'+esc(D.key)+'</dd></div><div><dt>Conexões com o '+esc(D.ntl)+'</dt><dd>'+esc(D.nt)+'</dd></div></dl><p class="rnaa">Toque nas referências para ler o texto na NAA, no bible.com.</p>';
   if(D.note)h+='<div class="rnote"><b>Nota:</b> '+esc(D.note)+'</div>';
   const fs=FB[n]||[];
   if(fs.length)h+='<div class="rcards">'+fs.map(f=>'<a class="rcard" href="#ficha-'+f.id+'"><span class="k">Antes de ler · Ficha bíblica '+pad(f.num,2)+'</span><b>'+esc(f.book)+'</b><span>'+esc(f.meta)+'</span></a>').join("")+'</div>';
@@ -1618,6 +1622,43 @@ $("bkClose").onclick=()=>{$("bk").hidden=true};
 $("bk").addEventListener("click",e=>{if(e.target.id==="bk")$("bk").hidden=true});
 $("bkCopy").onclick=async()=>{const t=$("bkOut");try{await navigator.clipboard.writeText(t.value);$("bkMsg").textContent="Código copiado."}catch(e){t.focus();t.select();$("bkMsg").textContent="Selecione o código e copie manualmente."}};
 $("bkApply").onclick=()=>{try{const o=dec($("bkIn").value.replace(/^FIO27:/,""));if(!Array.isArray(o.r))throw 0;read=new Set(o.r.filter(i=>Number.isInteger(i)&&i>=0&&i<365));notes=typeof o.n==="object"&&o.n?o.n:{};save();saveNotes();drawAll();$("bkMsg").textContent="Progresso restaurado: "+read.size+" dias lidos."}catch(e){$("bkMsg").textContent="Código inválido. Confira se colou o código inteiro."}};
+/* ---------- referências bíblicas com link para a NAA no bible.com ---------- */
+const BREF={Gn:"GEN","Êx":"EXO",Lv:"LEV",Nm:"NUM",Dt:"DEU",Js:"JOS",Jz:"JDG",Rt:"RUT","1Sm":"1SA","2Sm":"2SA","1Rs":"1KI","2Rs":"2KI","1Cr":"1CH","2Cr":"2CH",Ed:"EZR",Ne:"NEH",Et:"EST","Jó":"JOB",Sl:"PSA",Pv:"PRO",Ec:"ECC",Ct:"SNG",Is:"ISA",Jr:"JER",Lm:"LAM",Ez:"EZK",Dn:"DAN",Os:"HOS",Jl:"JOL",Am:"AMO",Ob:"OBA",Jn:"JON",Mq:"MIC",Na:"NAM",Hc:"HAB",Sf:"ZEP",Ag:"HAG",Zc:"ZEC",Ml:"MAL",Mt:"MAT",Mc:"MRK",Lc:"LUK",Jo:"JHN",At:"ACT",Rm:"ROM","1Co":"1CO","2Co":"2CO",Gl:"GAL",Ef:"EPH",Fp:"PHP",Cl:"COL","1Ts":"1TH","2Ts":"2TH","1Tm":"1TI","2Tm":"2TI",Tt:"TIT",Fm:"PHM",Hb:"HEB",Tg:"JAS","1Pe":"1PE","2Pe":"2PE","1Jo":"1JN","2Jo":"2JN","3Jo":"3JN",Jd:"JUD",Ap:"REV"};
+// abreviações que também são palavras comuns: no texto corrido só viram link com capítulo e versículo
+const BRISCO=new Set(["Os","Na","Am","At","Is","Jo","Ef","Ct","Et","Ed","Jó","Ob","Jd","Jn","Ne","Ag"]);
+const BNAMES=Object.keys(BREF).sort((a,b)=>b.length-a.length).map(k=>k.replace(/([.*+?^${}()|[\]\\])/g,"\\$1")).join("|");
+const VSEG="\\d+(?:[–-]\\d+)?(?:,\\s?\\d+(?:[–-]\\d+)?)*";
+const BRE=new RegExp("(^|[^0-9A-Za-zÀ-ú])("+BNAMES+")\\s(\\d+)(?::(\\d+)[–-]\\d+:\\d+|:("+VSEG+")|[–-]\\d+)?","g");
+const CONT=new RegExp("^(;\\s?)(\\d+):("+VSEG+")");
+function bUrl(code,c,vs){
+  let r=code+"."+c;
+  if(vs){const first=vs.split(",")[0].trim();r+="."+first.replace("–","-")}
+  return "https://www.bible.com/pt/bible/1840/"+r+".NAA";
+}
+function bLinkText(t,campo){
+  let out="",last=0,m;BRE.lastIndex=0;let any=false;
+  const mk=(txt,url)=>'<a class="bref" href="'+url+'" target="_blank" rel="noopener" title="Ler na NAA (bible.com)">'+esc(txt)+'</a>';
+  while((m=BRE.exec(t))){
+    const [all,pre,bk,c,vx,vl]=m;const vs=vx||vl;
+    if(!campo&&!vs&&BRISCO.has(bk))continue;
+    if(!campo&&!vs&&/^\s*[a-zà-ú]/.test(t.slice(BRE.lastIndex)))continue;
+    const st=m.index+pre.length;
+    out+=esc(t.slice(last,st))+mk(all.slice(pre.length),bUrl(BREF[bk],c,vs));any=true;
+    last=BRE.lastIndex;
+    // continuações sem o nome do livro: "Sl 2:7; 95:7–11; 110:1"
+    let rest,cm;
+    while((cm=CONT.exec(rest=t.slice(last)))){out+=esc(cm[1])+mk(cm[0].slice(cm[1].length),bUrl(BREF[bk],cm[2],cm[3]));last+=cm[0].length;BRE.lastIndex=last}
+  }
+  return any?out+esc(t.slice(last)):null;
+}
+function bLinkRoot(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    const p=n.parentElement;if(!p||p.closest("a,button,textarea,script,style,h1,h2,h3,.rban,.rpn,.rcards"))return NodeFilter.FILTER_REJECT;
+    return /\d/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{const h=bLinkText(n.nodeValue,!!n.parentElement.closest("dd"));if(h==null)return;const sp=document.createElement("span");sp.innerHTML=h;n.replaceWith(...sp.childNodes)});
+}
+{const bo=new MutationObserver(()=>{bo.disconnect();try{bLinkRoot(RB)}catch(e){console.warn(e)}bo.observe(RB,{childList:true})});bo.observe(RB,{childList:true})}
 /* ---------- imprimir: libera o volume quando o PDF existir ---------- */
 document.querySelectorAll("#imprimir [data-check]").forEach(a=>{fetch(a.getAttribute("href"),{method:"HEAD",cache:"no-store"}).then(r=>{if(r.ok&&!/text\/html/.test(r.headers.get("content-type")||"")){a.hidden=false;const s=a.parentNode.querySelector("[data-soon]");if(s)s.remove()}}).catch(()=>{})});
 /* ---------- atalho na tela inicial do celular ---------- */
